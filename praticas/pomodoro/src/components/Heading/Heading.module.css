@@ -1,0 +1,23 @@
+/* src/components/Heading.module.css */
+
+.title {
+  display: flex;            /* Ativa o Flexbox */
+  justify-content: center;   /* Centraliza o conteúdo horizontalmente */
+  align-items: center;       /* Centraliza o conteúdo verticalmente */
+  gap: 2.4rem;               /* Adiciona espaço entre o texto e o botão */
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4rem;
+  width: 100%;
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: var(--text-default);
+  text-align: center;
+  padding: 2.4rem 0;
+}

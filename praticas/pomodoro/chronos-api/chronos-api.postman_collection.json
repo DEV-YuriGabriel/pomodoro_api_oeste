@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "Chronos API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Buscar Settings",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/settings"
+      }
+    },
+    {
+      "name": "Atualizar Settings",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/settings",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"workTime\": 30,\n  \"shortBreakTime\": 10,\n  \"longBreakTime\": 20\n}"
+        }
+      }
+    },
+    {
+      "name": "Criar Task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.environment.set(\"taskId\", json.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/tasks",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{$timestamp}}\",\n  \"name\": \"Task via Postman\",\n  \"duration\": 25,\n  \"type\": \"workTime\",\n  \"startDate\": {{$timestamp}}\n}"
+        }
+      }
+    },
+    {
+      "name": "Marcar Task como Concluída",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/tasks/{{taskId}}/complete",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"completeDate\": {{$timestamp}}\n}"
+        }
+      }
+    },
+    {
+      "name": "Marcar Task como Interrompida",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/tasks/{{taskId}}/interrupt",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"interruptDate\": {{$timestamp}}\n}"
+        }
+      }
+    },
+    {
+      "name": "Listar Tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tasks"
+      }
+    },
+    {
+      "name": "Limpar Histórico",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/tasks"
+      }
+    },
+    {
+      "name": "Confirmar Limpeza",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tasks"
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3333" },
+    { "key": "taskId", "value": "" }
+  ]
+}
